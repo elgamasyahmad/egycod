@@ -81,11 +81,12 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:8px 12px 24px
 </div>
 
 <div class="filters" id="filters"></div>
+<div id="transportNotice" class="note" hidden>يضم هذا الدليل سائقين تم ترشيحهم لما عُرف عنهم من الأمانة وحسن الخلق والأدب وحُسن التعامل مع الأهالي.</div>
 <p class="count" id="count"></p>
 <div id="results"></div>
 
 <div id="shariaNotices" hidden>
-  <p class="count">آخر تحديث للدليل الشرعي: 23 / 10 / 2026 م.</p>
+  <p class="count">آخر تحديث للدليل الشرعي: 19 / 11 / 2026 م.</p>
 </div>
 
 <div id="medicalNotices" hidden>
@@ -94,11 +95,11 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:8px 12px 24px
     📍 <em>العنوان:</em> الطريق الخارجي للقرية – أعلى مسجد الأنصار.<br>
     ⚠️ <em>تنبيه هام:</em> مواعيد العيادات والأطباء (وخاصة العاملين بالمجمع الطبي أعلى مسجد الأنصار) قابلة للتغيير أو التوقف المؤقت وفقاً لظروف العمل الخاصة بهم الموجود بالدليل؛ لذا يُرجى التأكد دائماً أو التواصل المباشر عند الحاجة.
   </div>
-  <p class="count">آخر تحديث للدليل الطبي: 23 / 10 / 2026 م.</p>
+  <p class="count">آخر تحديث للدليل الطبي: 19 / 11 / 2026 م.</p>
 </div>
 
 </main>
-<footer>تم جمع وتحديث جميع الأدلة الخدمية لقرية الشنباب في ملف واحد. آخر تحديث شامل: 23 / 10 / 2026 م.</footer>
+<footer>تم جمع وتحديث جميع الأدلة الخدمية لقرية الشنباب في ملف واحد. آخر تحديث شامل: 19 / 11 / 2026 م.</footer>
 
 <script>
 // تفعيل العمل بدون إنترنت (Service Worker)
@@ -138,7 +139,39 @@ const transportEntries = [
   {name:"محمود محمد حنفي عاشور",category:"ملاكي مشاوير",phones:["011140952332"]},
   {name:"علاء يحيى بكير",category:"ملاكي مشاوير",phones:["01201212007","01095946870"]},
   {name:"عادل محمد يوسف",category:"أجرة مشاوير",phones:["01026203068","01154966964"]},
-  {name:"إبراهيم سعيد برعي",category:"أجرة مشاوير",phones:["01011567375"]}
+  {name:"إبراهيم سعيد برعي",category:"أجرة مشاوير",phones:["01011567375"]},
+  {name:"أحمد سعودي بدير",category:"توك توك",phones:["01020983059"]},
+  {name:"عماد حمدي برعي",category:"توك توك",phones:["01553417876","01140520065"]},
+  {name:"عمار عبده منصور",category:"توك توك",phones:["01010349107"]},
+  {name:"شعبان سيد عبد ربه",category:"توك توك",phones:["01115152290"]},
+  {name:"محمود صلاح",category:"توك توك",phones:["01025279375","01159281228"]},
+  {name:"إبراهيم بدير",category:"توك توك",phones:["01554189729"]},
+  {name:"فضل واعر",category:"توك توك",phones:["01021250896"]},
+  {name:"صبري عبد المعز صالح",category:"توك توك",phones:["01111948951"]},
+  {name:"عبد الله صديق",category:"توك توك",phones:["01032454624"]},
+  {name:"محمد عيد عبده البصيلي",category:"توك توك",phones:["01005690910"]},
+  {name:"محمود جودة",category:"توك توك",phones:["01121523341"]},
+  {name:"عصام يحيى حنورة",category:"توك توك",phones:["01113920712"]},
+  {name:"محمد عبد العظيم الدكمي",category:"توك توك",phones:["01020739545"]},
+  {name:"محمود شعراوي",category:"توك توك",phones:["01111902042","01027355642"]},
+  {name:"عبده عويس العزالي",category:"توك توك",phones:["01270153007"]},
+  {name:"جمعة خلف الله",category:"توك توك",phones:["01033479465"]},
+  {name:"أشرف أبو شيمي",category:"توك توك",phones:["01152462422"]},
+  {name:"أحمد مهني",category:"توك توك",phones:["01127159771","01070335811"]},
+  {name:"عمر زيدان أبو دعمة",category:"توك توك",phones:["01007251910"]},
+  {name:"هاني أبو غريب",category:"توك توك",phones:["01092742363"]},
+  {name:"محسن عزت أبو اليزيد",category:"توك توك",phones:["01013229863"]},
+  {name:"أشرف سعيد",category:"توك توك",phones:["01096687760"]},
+  {name:"عبده عبد الوارث",category:"توك توك",phones:["01146452255"]},
+  {name:"محمد هلال الشخيبي",category:"تروسيكل",phones:["01152464539"]},
+  {name:"محمد حمودة عبد الخالق",category:"تروسيكل",phones:["01096332153"]},
+  {name:"محمد بشكور",category:"تروسيكل",phones:["01020390143"]},
+  {name:"عادل أبو اليزيد",category:"تروسيكل",phones:["01062245337"]},
+  {name:"مرموش",category:"تروسيكل",phones:["01090037081"]},
+  {name:"هاني رجب",category:"تروسيكل",phones:["01152559908"]},
+  {name:"خيري صياح",category:"تروسيكل",phones:["01026485404"]},
+  {name:"أحمد حسنين",category:"تروسيكل",phones:["01105340163"]},
+  {name:"إدارة دليل خدمات الشنباب",category:"إدارة الدليل",phones:["01033353600","01500089535"],note:"للاستفسار أو ترشيح سائق للدليل"}
 ];
 
 const shariaSections = [
@@ -254,7 +287,8 @@ function renderFilters(){
 
 function transportCard(e){
   let meta = e.from ? `<div class="meta">📍 ${e.from} ← ${e.to} · ⏰ ${e.time}</div>` : "";
-  return `<article class="card"><div class="top"><p class="name">${e.name}</p><span class="badge">${e.category}</span></div><div class="phones">${phoneLinks(e.phones)}</div>${meta}</article>`;
+  let note = e.note ? `<div class="note">${e.note}</div>` : "";
+  return `<article class="card"><div class="top"><p class="name">${e.name}</p><span class="badge">${e.category}</span></div><div class="phones">${phoneLinks(e.phones)}</div>${meta}${note}</article>`;
 }
 
 function shariaCard(item, section){
@@ -281,11 +315,12 @@ function render(){
   let total = 0;
   let html = "";
   
+  document.getElementById("transportNotice").hidden = !(view === "transport" && (selected === "توك توك" || selected === "تروسيكل"));
   document.getElementById("shariaNotices").hidden = (view !== "sharia");
   document.getElementById("medicalNotices").hidden = (view !== "medical");
 
   if(view === "transport"){
-    let list = transportEntries.filter(e => (selected === "الكل" || e.category === selected) && norm([e.name, e.category, ...e.phones, e.from||"", e.to||"", e.time||""].join(" ")).includes(q));
+    let list = transportEntries.filter(e => (selected === "الكل" || e.category === selected) && norm([e.name, e.category, ...e.phones, e.from||"", e.to||"", e.time||"", e.note||""].join(" ")).includes(q));
     total = list.length;
     html = list.length ? `<div class="cards">${list.map(transportCard).join("")}</div>` : '<div class="empty">لا توجد نتائج مطابقة.</div>';
   } 

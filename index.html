@@ -4,120 +4,155 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0f766e">
-<title>دليل خدمات الشنباب - الشامل</title>
+<title>دليل خدمات الشنباب - الشامل (مواصلات - مهن - شرعي - طبي)</title>
+<!-- Open Graph / WhatsApp Preview Tags -->
+<meta property="og:title" content="دليل خدمات الشنباب - الشامل">
+<meta property="og:description" content="الدليل الشامل لخدمات قرية الشنباب: مواصلات ونقل، دليل المهن (كهرباء وسباكة)، دليل شرعي، ودليل طبي وعيادات ومعامل. تصفح واتصال مباشر بنقرة واحدة.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://elgamasyahmad.github.io/egycod/">
+<!-- Web App Manifest for PWA -->
+<link rel="manifest" href="data:application/manifest+json;charset=utf-8,{
+  &quot;name&quot;: &quot;دليل خدمات الشنباب&quot;,
+  &quot;short_name&quot;: &quot;دليل الشنباب&quot;,
+  &quot;start_url&quot;: &quot;./&quot;,
+  &quot;display&quot;: &quot;standalone&quot;,
+  &quot;background_color&quot;: &quot;#f3f6f8&quot;,
+  &quot;theme_color&quot;: &quot;#0f766e&quot;,
+  &quot;icons&quot;: [{
+    &quot;src&quot;: &quot;https://img.icons8.com/color/192/48/service.png&quot;,
+    &quot;sizes&quot;: &quot;192x192&quot;,
+    &quot;type&quot;: &quot;image/png&quot;
+  }]
+}">
 <style>
-:root{--bg:#f3f6f8;--ink:#17212b;--muted:#64748b;--green:#0f766e}
+:root{--bg:#f3f6f8;--ink:#17212b;--muted:#64748b;--green:#0f766e;--blue:#1d4ed8;--red:#b91c1c}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:Tahoma,Arial,sans-serif;line-height:1.7}
 header{background:linear-gradient(135deg,#115e59,#0f766e);color:#fff;padding:22px 16px;text-align:center}
+header h1{font-size:clamp(22px,4vw,32px);margin:0}
+header p{margin:5px 0 0;font-size:14px}
+.offline-bar{background:#fef3c7;color:#92400e;text-align:center;font-size:13px;padding:8px 12px;border-bottom:1px solid #fcd34d;font-weight:bold}
 main{max-width:1100px;margin:auto;padding:16px}
-.tabs,.filters{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}
-.tab,.filter{font:inherit;cursor:pointer;border:1px solid #cbd5e1;border-radius:24px;background:#fff;padding:8px 14px;color:#334155}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}
+.tab,.filter{font:inherit;cursor:pointer;white-space:nowrap;border:1px solid #cbd5e1;border-radius:24px;background:#fff;padding:9px 15px;color:#334155}
 .tab.active,.filter.active{background:var(--green);border-color:var(--green);color:#fff}
-input[type=search]{width:100%;font:inherit;padding:12px 14px;border:1px solid #cbd5e1;border-radius:12px;background:#fff;margin-bottom:12px}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:12px}
-.card{background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:14px}
-.phones{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
-.phone{text-decoration:none;background:#ecfdf5;color:#166534;border:1px solid #bbf7d0;padding:7px 10px;border-radius:10px;direction:ltr;font-weight:bold}
-.note{font-size:13px;background:#fff7ed;border:1px solid #fed7aa;border-radius:10px;padding:10px;margin:10px 0}
+.searchbox{position:sticky;top:0;background:var(--bg);padding:8px 0 12px;z-index:5}
+input[type=search]{width:100%;font:inherit;padding:13px 15px;border:1px solid #cbd5e1;border-radius:12px;background:#fff}
+.filters{display:flex;gap:8px;overflow-x:auto;padding:0 0 14px}
+.count{color:var(--muted);font-size:13px}
+.section{margin:18px 0 24px}
+.section h2{margin:0 0 12px;padding:10px 14px;border-radius:10px;background:#d9e8b8;color:#26351b;font-size:20px}
+.section.women h2{background:#e3d8ef;color:#46345d}
+.section.consult h2{background:#c8ddf6;color:#153a67}
+.section.medical h2{background:#fef08a;color:#713f12}
+.section.lab h2{background:#fed7aa;color:#7c2d12}
+.section.electric h2{background:#ffedd5;color:#9a3412}
+.section.plumbing h2{background:#e0f2fe;color:#075985}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
+.card{background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:14px;box-shadow:0 2px 8px #0f172a0a}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.name{font-size:17px;font-weight:700;margin:0}
+.badge{font-size:12px;background:#e0f2f1;color:#115e59;padding:4px 9px;border-radius:20px;white-space:nowrap}
+.phones{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.phone{display:inline-flex;align-items:center;gap:6px;text-decoration:none;background:#ecfdf5;color:#166534;border:1px solid #bbf7d0;padding:8px 11px;border-radius:10px;direction:ltr;font-weight:bold}
+.phone.secondary{background:#eff6ff;color:#1d4ed8;border-color:#bfdbfe}
+.meta{font-size:13px;color:var(--muted);margin-top:8px}
+.note,.intro{font-size:13px;background:#fff7ed;border:1px solid #fed7aa;border-radius:10px;padding:10px;margin:12px 0}
+.intro{background:#fff;border-color:#dbe3e8;font-size:14px}
+.emergency-box{background:#fef2f2;border:1px solid #fca5a5;border-radius:12px;padding:12px;margin-bottom:14px;color:#991b1b;font-size:14px}
+.empty{text-align:center;padding:28px;color:var(--muted);background:#fff;border-radius:12px}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:8px 12px 24px}
+@media(min-width:700px){main{padding:22px}}
 </style>
 </head>
 <body>
+<div id="offlineBar" class="offline-bar" hidden>📡 أنت تتصفح النسخة المحفوظة على جهازك (وضع بدون إنترنت)</div>
 <header>
   <h1>دليل خدمات الشنباب – الملف الشامل</h1>
   <p>المواصلات والنقل • دليل المهن • الدليل الشرعي • الدليل الطبي</p>
 </header>
 <main>
-  <div class="tabs" id="tabs">
-    <button class="tab active" data-view="transport">دليل المواصلات</button>
-    <button class="tab" data-view="trades">دليل المهن</button>
-    <button class="tab" data-view="sharia">الدليل الشرعي</button>
-    <button class="tab" data-view="medical">الدليل الطبي</button>
+<div class="tabs" id="tabs">
+  <button class="tab active" data-view="transport">دليل المواصلات</button>
+  <button class="tab" data-view="trades">دليل المهن</button>
+  <button class="tab" data-view="sharia">الدليل الشرعي</button>
+  <button class="tab" data-view="medical">الدليل الطبي</button>
+</div>
+
+<div id="intro" class="intro">اختر القسم المطلوب، ثم ابحث بالاسم أو التخصص أو رقم الهاتف. يمكنك الضغط على رقم الهاتف للاتصال مباشرة (يُحفظ الدليل تلقائياً على جهازك للعمل بدون إنترنت).</div>
+
+<div class="searchbox">
+  <input id="search" type="search" placeholder="ابحث بالاسم أو التخصص أو رقم الهاتف..." aria-label="بحث">
+</div>
+
+<div class="filters" id="filters"></div>
+<div id="transportNotice" class="note" hidden>يضم هذا الدليل مقدمي خدمات تم ترشيحهم لما عُرف عنهم من الأمانة وحسن الخلق والأدب وحُسن التعامل مع الأهالي.</div>
+<p class="count" id="count"></p>
+<div id="results"></div>
+
+<div id="tradesNotices" hidden>
+  <p class="count">آخر تحديث لدليل المهن: 08 / 12 / 2026 م.</p>
+</div>
+
+<div id="shariaNotices" hidden>
+  <p class="count">آخر تحديث للدليل الشرعي: 19 / 11 / 2026 م.</p>
+</div>
+
+<div id="medicalNotices" hidden>
+  <div class="emergency-box">
+    <strong>🚑 الطوارئ 24 ساعة والزيارات المنزلية (المجمع الطبي):</strong> 01007748178<br>
+    📍 <em>العنوان:</em> الطريق الخارجي للقرية – أعلى مسجد الأنصار.<br>
+    ⚠️ <em>تنبيه هام:</em> مواعيد العيادات والأطباء (وخاصة العاملين بالمجمع الطبي أعلى مسجد الأنصار) قابلة للتغيير أو التوقف المؤقت وفقاً لظروف العمل الخاصة بهم الموجود بالدليل؛ لذا يُرجى التأكد دائماً أو التواصل المباشر عند الحاجة.
   </div>
-  <input id="search" type="search" placeholder="ابحث بالاسم أو التخصص أو رقم الهاتف...">
-  <div class="filters" id="filters"></div>
-  <div id="notice" class="note" hidden>يضم هذا الدليل سائقين وأصحاب مهن تم ترشيحهم للأمانة وحسن التعامل مع الأهالي.</div>
-  <p id="count"></p>
-  <div id="results"></div>
+  <p class="count">آخر تحديث للدليل الطبي: 19 / 11 / 2026 م.</p>
+</div>
+
 </main>
+<footer>تم جمع وتحديث جميع الأدلة الخدمية لقرية الشنباب في ملف واحد. آخر تحديث شامل: 09 / 12 / 2026 م.</footer>
+
 <script>
-const DIGIT_MAP = {"٠":"0","١":"1","٢":"2","٣":"3","٤":"4","٥":"5","٦":"6","٧":"7","٨":"8","٩":"9","۰":"0","۱":"1","۲":"2","۳":"3","۴":"4","۵":"5","۶":"6","۷":"7","۸":"8","۹":"9"};
-const norm = s => String(s).replace(/[٠-٩۰-۹]/g, d => DIGIT_MAP[d] || d).toLowerCase();
+// مراقبة حالة الاتصال بالإنترنت وإظهار شريط التنبيه عند الانقطاع
+function updateOnlineStatus() {
+  const bar = document.getElementById('offlineBar');
+  if (bar) bar.hidden = navigator.onLine;
+}
+window.addEventListener('online', updateOnlineStatus);
+window.addEventListener('offline', updateOnlineStatus);
+updateOnlineStatus();
+
+// تفعيل العمل بدون إنترنت مع استراتيجية (الشبكة أولاً ثم الكاش) لضمان وصول التحديثات فوراً
+if ('serviceWorker' in navigator) {
+  const CACHE_NAME = 'shabab-v4';
+  const swCode = `
+    const CACHE_NAME = '${CACHE_NAME}';
+    self.addEventListener('install', e => {
+      self.skipWaiting();
+      e.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(['./'])));
+    });
+    self.addEventListener('activate', e => {
+      e.waitUntil(
+        caches.keys().then(keys => Promise.all(
+          keys.filter(k => k !== CACHE_NAME).map(k => caches.delete(k))
+        )).then(() => self.clients.claim())
+      );
+    });
+    self.addEventListener('fetch', e => {
+      if (e.request.method !== 'GET') return;
+      e.respondWith(
+        fetch(e.request)
+          .then(res => {
+            const copy = res.clone();
+            caches.open(CACHE_NAME).then(cache => cache.put(e.request, copy));
+            return res;
+          })
+          .catch(() => caches.match(e.request))
+      );
+    });
+  `;
+  const blob = new Blob([swCode], {type: 'text/javascript'});
+  navigator.serviceWorker.register(URL.createObjectURL(blob)).catch(() => {});
+}
 
 const transportEntries = [
   {name:"زكريا إبراهيم شناوي",category:"أجرة",phones:["01000651520","01208692876"],from:"مسجد المحجوب",to:"المنيب",time:"6:00 ص"},
-  {name:"سعيد عمر أبو عمار",category:"أجرة",phones:["01149174276"],from:"مسجد فجر الإسلام",to:"أكتوبر (ليلة القدر)",time:"5:40 ص"},
-  {name:"محمد رجب",category:"أجرة",phones:["01014486787"],from:"الشارع الجديد",to:"المنيب",time:"6:30 ص"},
-  {name:"أحمد سعودي بدير",category:"توك توك",phones:["01020983059"]},
-  {name:"محمد حمودة عبد الخالق",category:"تروسيكل",phones:["01096332153"]},
-  {name:"شعبان موسى",category:"ربع نقل",phones:["01017259636"]},
-  {name:"سعيد محمد يوسف",category:"نص نقل",phones:["01000181514"]},
-  {name:"إدارة دليل خدمات الشنباب",category:"إدارة الدليل",phones:["01033353600","01500089535"],note:"للاستفسار أو ترشيح سائق للدليل"}
-];
-const tradesSections = [
-  {title:"الكهرباء",key:"electric",items:[{name:"أسامة سعيد",phones:["01010256858"]}]},
-  {title:"السباكة",key:"plumbing",items:[{name:"أحمد سيد موسى",phones:["01060046470"]}]}
-];
-const shariaSections = [
-  {title:"دليل المغسلات الشرعيات لنساء الشنباب",key:"women",items:[{name:"ش. ربيع ثروت الجمسي",phones:["01119644215"]}]}
-];
-const medicalSections = [
-  {title:"العيادات الخاصة",key:"private",items:[{name:"د. عبده موسى",spec:"جراحة",days:"يومياً عدا الجمعة",hours:"6 م : 10 م",phones:["01015160920"],address:"منزله – بجوار محمد شكري"}]}
-];
-
-let view = "transport", selected = "الكل";
-const tabs = document.getElementById("tabs"), filters = document.getElementById("filters"), results = document.getElementById("results"), search = document.getElementById("search");
-const phoneLinks = phones => phones.map(p => `<a class="phone" href="tel:${p.replace(/\D/g,'')}">${p}</a>`).join("");
-
-function renderFilters(){
-  filters.innerHTML = "";
-  const opts = view === "transport"
-    ? ["الكل", ...new Set(transportEntries.map(e => e.category))]
-    : view === "trades" ? [["all","الكل"],["electric","الكهرباء"],["plumbing","السباكة"]]
-    : view === "sharia" ? [["all","الكل"],["women","مغسلات النساء"]]
-    : [["all","الكل"],["private","العيادات الخاصة"]];
-  opts.forEach(opt => {
-    const key = Array.isArray(opt) ? opt[0] : opt;
-    const label = Array.isArray(opt) ? opt[1] : opt;
-    const b = document.createElement("button");
-    b.className = "filter" + (selected === key ? " active" : "");
-    b.textContent = label;
-    b.onclick = () => { selected = key; renderFilters(); render(); };
-    filters.appendChild(b);
-  });
-}
-
-function render(){
-  const q = norm(search.value.trim());
-  document.getElementById("notice").hidden = !(view === "trades" || (view === "transport" && ["توك توك","تروسيكل","ربع نقل","نص نقل"].includes(selected)));
-  let html = "", total = 0;
-  if (view === "transport") {
-    const list = transportEntries.filter(e => (selected === "الكل" || e.category === selected) && norm([e.name,e.category,...e.phones,e.from||"",e.to||"",e.note||""].join(" ")).includes(q));
-    total = list.length;
-    html = `<div class="cards">${list.map(e => `<article class="card"><strong>${e.name}</strong><div>${e.category}</div><div class="phones">${phoneLinks(e.phones)}</div>${e.note?`<div class="note">${e.note}</div>`:""}</article>`).join("")}</div>`;
-  } else {
-    const src = view === "trades" ? tradesSections : view === "sharia" ? shariaSections : medicalSections;
-    src.forEach(s => {
-      if (selected !== "all" && selected !== s.key) return;
-      const list = s.items.filter(i => norm([i.name,...i.phones,i.spec||"",i.address||""].join(" ")).includes(q));
-      total += list.length;
-      if (list.length) html += `<h2>${s.title}</h2><div class="cards">${list.map(i => `<article class="card"><strong>${i.name}</strong><div class="phones">${phoneLinks(i.phones)}</div>${i.hours?`<div>${i.hours}</div>`:""}</article>`).join("")}</div>`;
-    });
-  }
-  document.getElementById("count").textContent = `عدد النتائج: ${total}`;
-  results.innerHTML = html || "<p>لا توجد نتائج مطابقة.</p>";
-}
-
-tabs.querySelectorAll("button").forEach(b => b.addEventListener("click", () => {
-  view = b.dataset.view;
-  selected = view === "transport" ? "الكل" : "all";
-  tabs.querySelectorAll("button").forEach(x => x.classList.toggle("active", x === b));
-  renderFilters();
-  render();
-}));
-search.addEventListener("input", render);
-renderFilters();
-render();
-</script>
-</body>
-</html>
+  {name:"علاء عليش الع
